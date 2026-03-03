@@ -1,0 +1,620 @@
+{
+  "info": {
+    "name": "Videojuegos API - Colección Completa",
+    "_postman_id": "videojuegos-api-collection-v1",
+    "description": "Colección completa de endpoints para la API RESTful de Videojuegos con Spring Boot.\n\n**Orden de prueba recomendado:**\n1. Crear Desarrolladoras\n2. Crear Videojuegos (referenciando IDs de desarrolladoras)\n3. Probar búsquedas y operaciones\n\n**Base URL:** http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏢 Desarrolladoras",
+      "item": [
+        {
+          "name": "GET - Listar todas las desarrolladoras",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/desarrolladoras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "desarrolladoras"]
+            },
+            "description": "Retorna la lista completa de todas las desarrolladoras registradas."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Obtener desarrolladora por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/desarrolladoras/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "desarrolladoras", "1"]
+            },
+            "description": "Retorna una desarrolladora específica por su ID. Cambia el ID según sea necesario."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear Desarrolladora (Electronic Arts)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Electronic Arts\",\n  \"sitioWeb\": \"https://www.ea.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/desarrolladoras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "desarrolladoras"]
+            },
+            "description": "Crea una nueva desarrolladora. El nombre es único y obligatorio."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear Desarrolladora (Nintendo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nintendo\",\n  \"sitioWeb\": \"https://www.nintendo.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/desarrolladoras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "desarrolladoras"]
+            },
+            "description": "Crea la desarrolladora Nintendo."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear Desarrolladora (CD Projekt Red)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"CD Projekt Red\",\n  \"sitioWeb\": \"https://www.cdprojektred.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/desarrolladoras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "desarrolladoras"]
+            },
+            "description": "Crea la desarrolladora CD Projekt Red."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Error: Nombre duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nintendo\",\n  \"sitioWeb\": \"https://www.nintendo.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/desarrolladoras",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "desarrolladoras"]
+            },
+            "description": "Debe devolver HTTP 400 porque ya existe una desarrolladora con ese nombre."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🎮 Videojuegos - CRUD",
+      "item": [
+        {
+          "name": "GET - Listar todos los videojuegos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"]
+            },
+            "description": "Retorna todos los videojuegos con su precioConIva calculado."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Obtener videojuego por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "1"]
+            },
+            "description": "Retorna un videojuego específico con precioConIva (precio * 1.19)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Error 404: Videojuego no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "9999"]
+            },
+            "description": "Debe devolver HTTP 404 con mensaje de error JSON."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear Videojuego (FIFA 24)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"FIFA 24\",\n  \"precio\": 59.99,\n  \"codigoRegistro\": \"EA-FIFA-2024\",\n  \"genero\": \"DEPORTES\",\n  \"desarrolladora\": {\n    \"id\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"]
+            },
+            "description": "Crea un videojuego. IMPORTANTE: La desarrolladora con id=1 debe existir previamente."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear Videojuego (Zelda - TOTK)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"The Legend of Zelda: Tears of the Kingdom\",\n  \"precio\": 69.99,\n  \"codigoRegistro\": \"NIN-ZELDA-TOTK\",\n  \"genero\": \"ACCION\",\n  \"desarrolladora\": {\n    \"id\": 2\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"]
+            },
+            "description": "Crea el videojuego Zelda con desarrolladora Nintendo (id=2)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear Videojuego (Witcher 3 - RPG)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"The Witcher 3: Wild Hunt\",\n  \"precio\": 39.99,\n  \"codigoRegistro\": \"CDP-WITCHER3\",\n  \"genero\": \"RPG\",\n  \"desarrolladora\": {\n    \"id\": 3\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"]
+            },
+            "description": "Crea el videojuego Witcher 3 con CD Projekt Red (id=3)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Error: Precio negativo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Juego Inválido\",\n  \"precio\": -10.00,\n  \"codigoRegistro\": \"TEST-NEG-001\",\n  \"genero\": \"ACCION\",\n  \"desarrolladora\": {\n    \"id\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"]
+            },
+            "description": "Debe devolver HTTP 400 - El precio no puede ser negativo."
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Error: Desarrolladora inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Juego Sin Desarrolladora\",\n  \"precio\": 29.99,\n  \"codigoRegistro\": \"TEST-NO-DEV\",\n  \"genero\": \"RPG\",\n  \"desarrolladora\": {\n    \"id\": 9999\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos"]
+            },
+            "description": "Debe devolver HTTP 404 - La desarrolladora con id=9999 no existe."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Actualizar videojuego completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"FIFA 24 - Edición Ultimate\",\n  \"precio\": 79.99,\n  \"codigoRegistro\": \"EA-FIFA-2024-ULT\",\n  \"genero\": \"DEPORTES\",\n  \"desarrolladora\": {\n    \"id\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "1"]
+            },
+            "description": "Actualiza completamente el videojuego con id=1."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - Eliminar videojuego",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "5"]
+            },
+            "description": "Elimina el videojuego con id=5. Devuelve mensaje de confirmación."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🔍 Videojuegos - Búsquedas",
+      "item": [
+        {
+          "name": "GET - Buscar por título",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/buscar?titulo=zelda",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "buscar"],
+              "query": [
+                {
+                  "key": "titulo",
+                  "value": "zelda",
+                  "description": "Busca videojuegos cuyo título contenga este texto (case insensitive)"
+                }
+              ]
+            },
+            "description": "Busca videojuegos que contengan 'zelda' en el título. No distingue mayúsculas/minúsculas."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Buscar por título (witcher)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/buscar?titulo=witcher",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "buscar"],
+              "query": [
+                {
+                  "key": "titulo",
+                  "value": "witcher"
+                }
+              ]
+            },
+            "description": "Busca videojuegos que contengan 'witcher' en el título."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Buscar por género (ACCION)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/genero?genero=ACCION",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "genero"],
+              "query": [
+                {
+                  "key": "genero",
+                  "value": "ACCION",
+                  "description": "Valores: ACCION, ESTRATEGIA, RPG, DEPORTES, OTROS"
+                }
+              ]
+            },
+            "description": "Retorna todos los videojuegos del género ACCION."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Buscar por género (RPG)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/genero?genero=RPG",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "genero"],
+              "query": [
+                {
+                  "key": "genero",
+                  "value": "RPG"
+                }
+              ]
+            },
+            "description": "Retorna todos los videojuegos del género RPG."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Buscar por género inválido (error 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/genero?genero=TERROR",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "genero"],
+              "query": [
+                {
+                  "key": "genero",
+                  "value": "TERROR"
+                }
+              ]
+            },
+            "description": "Debe devolver HTTP 400 - TERROR no es un género válido."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Buscar por rango de precio (20-60)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/rango-precio?min=20&max=60",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "rango-precio"],
+              "query": [
+                {
+                  "key": "min",
+                  "value": "20"
+                },
+                {
+                  "key": "max",
+                  "value": "60"
+                }
+              ]
+            },
+            "description": "Retorna videojuegos con precio entre $20 y $60."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Buscar por rango de precio (0-100)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/rango-precio?min=0&max=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "rango-precio"],
+              "query": [
+                {
+                  "key": "min",
+                  "value": "0"
+                },
+                {
+                  "key": "max",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Retorna todos los videojuegos (rango amplio)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Rango precio inválido (min > max)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/rango-precio?min=100&max=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "rango-precio"],
+              "query": [
+                {
+                  "key": "min",
+                  "value": "100"
+                },
+                {
+                  "key": "max",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Debe devolver HTTP 400 - min no puede ser mayor que max."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Últimos 5 videojuegos registrados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/ultimos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "ultimos"]
+            },
+            "description": "Retorna los últimos 5 videojuegos registrados ordenados por fechaCreacion DESC. (Usa consulta SQL nativa)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "💰 Videojuegos - Descuentos",
+      "item": [
+        {
+          "name": "PATCH - Aplicar descuento 10%",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/1/descuento?porcentaje=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "1", "descuento"],
+              "query": [
+                {
+                  "key": "porcentaje",
+                  "value": "10",
+                  "description": "Porcentaje de descuento a aplicar (1-99)"
+                }
+              ]
+            },
+            "description": "Aplica un descuento del 10% al videojuego con id=1. El nuevo precio se guarda en la BD."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Aplicar descuento 25%",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/2/descuento?porcentaje=25",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "2", "descuento"],
+              "query": [
+                {
+                  "key": "porcentaje",
+                  "value": "25"
+                }
+              ]
+            },
+            "description": "Aplica un descuento del 25% al videojuego con id=2."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Error: Descuento inválido (0%)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/1/descuento?porcentaje=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "1", "descuento"],
+              "query": [
+                {
+                  "key": "porcentaje",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Debe devolver HTTP 400 - El porcentaje debe ser mayor a 0."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH - Error: Descuento inválido (150%)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/videojuegos/1/descuento?porcentaje=150",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "videojuegos", "1", "descuento"],
+              "query": [
+                {
+                  "key": "porcentaje",
+                  "value": "150"
+                }
+              ]
+            },
+            "description": "Debe devolver HTTP 400 - El porcentaje no puede ser >= 100."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
